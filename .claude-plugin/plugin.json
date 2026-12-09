@@ -50,7 +50,7 @@
     "./skills/robert/implement-parallel",
     "./skills/robert/implement-sequential",
     "./skills/robert/orchestration",
-    "./skills/robert/two-axis-code-review",
+    "./skills/robert/multi-axis-code-review",
     "./skills/robert/git-commits"
   ]
 }

@@ -9,7 +9,7 @@ than in `README.md`.
 ## Deleted
 
 - **`skills/engineering/implement`** — superseded by `skills/robert/implement`.
-- **`skills/engineering/code-review`** — superseded by `skills/robert/two-axis-code-review`.
+- **`skills/engineering/code-review`** — superseded by `skills/robert/multi-axis-code-review`.
 
 Prose references to `/implement` elsewhere in the set resolve to the replacement. Prose references to
 `/code-review` resolve to Claude Code's built-in skill of that name.

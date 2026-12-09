@@ -7,7 +7,7 @@ Implement the provided ticket or spec.
 
 1. Write tests at pre-agreed seams, using /tdd where the project's test setup makes
    it practical. Typecheck often and run scoped tests while iterating.
-2. Run /two-axis-code-review and address what it raises, still test-first.
+2. Run /multi-axis-code-review and address what it raises, still test-first.
 3. Commit per /git-commits. Don't push or open a PR unless asked.
 
 Done when: the ticket is implemented, the full checks and test suite pass, review items are

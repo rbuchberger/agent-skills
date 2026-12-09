@@ -1,5 +1,5 @@
 ---
-name: two-axis-code-review
+name: multi-axis-code-review
 description: Review changes since a commit, branch, or tag on two axes, Standards and Spec, in parallel subagents. Use to review a branch, PR, or work-in-progress, or "review since X".
 ---
 

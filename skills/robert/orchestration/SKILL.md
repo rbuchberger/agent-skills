@@ -15,7 +15,7 @@ children are in review.
 
 ## Final review
 
-Subagents already ran /two-axis-code-review on their own items. Once all work is done:
+Subagents already ran /multi-axis-code-review on their own items. Once all work is done:
 
 1. Run the built-in /code-review (not `mattpocock-skills:code-review`) on the whole changeset, at
    medium unless told otherwise. Give it the exact commit range; it often guesses wrong. Have
