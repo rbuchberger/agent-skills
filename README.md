@@ -8,6 +8,12 @@
   </a>
 </p>
 
+> **This is a fork** of [mattpocock/skills](https://github.com/mattpocock/skills); [FORK.md](./FORK.md) lists what differs. The install commands below install upstream. To install this fork in Claude Code:
+>
+> ```
+> /plugin install agent-skills --marketplace rbuchberger/agent-skills
+> ```
+
 # Skills For Real Engineers
 
 [![skills.sh](https://skills.sh/b/mattpocock/skills)](https://skills.sh/mattpocock/skills)
