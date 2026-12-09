@@ -1,12 +1,13 @@
 ---
 name: multi-axis-code-review
-description: Review changes since a commit, branch, or tag on two axes, Standards and Spec, in parallel subagents. Use to review a branch, PR, or work-in-progress, or "review since X".
+description: Review changes since a commit, branch, or tag on separate axes, Standards, Spec and Tests, in parallel subagents. Use to review a branch, PR, or work-in-progress, or "review since X".
 ---
 
-Review the diff from a fixed point to `HEAD` on two separate axes:
+Review the diff from a fixed point to `HEAD` on separate axes:
 
 - **Standards**: does it follow the repo's documented coding standards?
 - **Spec**: does it implement the originating issue or spec?
+- **Tests**: does every test it adds or changes earn its place?
 
 ## 1. Pin the fixed point
 
@@ -26,11 +27,13 @@ In order:
 
 ## 3. Find the standards
 
-Repo docs on how code should be written, such as `CODING_STANDARDS.md` or `CONTRIBUTING.md`.
+Repo docs on how code should be written, such as `CODING_STANDARDS.md` or `CONTRIBUTING.md`, and
+separately the repo's docs on writing tests (a `testing.md`, a test-writing skill). If the diff adds
+or changes no tests, skip the Tests axis.
 
-## 4. Dispatch both in one message
+## 4. Dispatch every axis in one message
 
-Two `general-purpose` agents. Give each the diff command and commit list, plus:
+One `general-purpose` agent per axis. Give each the diff command and commit list, plus:
 
 **Standards**: the standards files, and this brief: "Read `<this skill's directory>/smells.md`.
 Report per file/hunk: (a) every violation of a documented standard, citing file and rule; (b) any
@@ -42,8 +45,15 @@ anything tooling enforces. Under 400 words."
 (b) behaviour in the diff not asked for (scope creep); (c) requirements that look implemented but
 wrong. Quote the spec line for each. Under 400 words."
 
+**Tests**: the repo's testing docs, and this brief: "Read `<this skill's directory>/tests.md`; the
+repo's testing docs override it. Be a hawk: put every test the diff adds or changes to the three
+questions and every rule. Report per test: file and test name, the rule it breaks, and the fix
+(delete, fold into a named test, move to a named level, assert a named outcome). Prune and move
+only: missing coverage belongs to the Spec axis. Under 400 words."
+
 ## 5. Report
 
-The two reports under `## Standards` and `## Spec`, verbatim or lightly cleaned. Keep the axes
-separate so one can't mask the other: no merging or reranking. End with one line: finding count per
-axis and the worst issue within each, with no overall winner. Note if Spec was skipped.
+Each axis's report under its own heading (`## Standards`, `## Spec`, `## Tests`), verbatim or
+lightly cleaned. Keep the axes separate so one can't mask another: no merging or reranking. End with
+one line: finding count per axis and the worst issue within each, with no overall winner. Note any
+axis skipped.
