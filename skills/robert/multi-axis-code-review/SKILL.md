@@ -3,7 +3,7 @@ name: multi-axis-code-review
 description: Review changes since a commit, branch, or tag on separate axes, Standards, Spec and Tests, in parallel subagents. Use to review a branch, PR, or work-in-progress, or "review since X".
 ---
 
-Review the diff from a fixed point to `HEAD` on separate axes:
+Review the changes since a fixed point, committed or not, on separate axes:
 
 - **Standards**: does it follow the repo's documented coding standards?
 - **Spec**: does it implement the originating issue or spec?
@@ -11,9 +11,10 @@ Review the diff from a fixed point to `HEAD` on separate axes:
 
 ## 1. Pin the fixed point
 
-Use the ref the user gave (SHA, branch, tag, `HEAD~5`); ask if none. Confirm `git rev-parse <ref>`
-resolves and `git diff <ref>...HEAD` is non-empty before going further. List commits with
-`git log <ref>..HEAD --oneline`.
+Use the ref the user gave (SHA, branch, tag, `HEAD~5`); ask if none. The diff is
+`git diff --merge-base <ref>` plus the untracked files (`git ls-files --others --exclude-standard`).
+Confirm `git rev-parse <ref>` resolves and the diff is non-empty before going further. List commits
+with `git log <ref>..HEAD --oneline`.
 
 ## 2. Find the spec
 
@@ -33,7 +34,8 @@ or changes no tests, skip the Tests axis.
 
 ## 4. Dispatch every axis in one message
 
-One `general-purpose` agent per axis. Give each the diff command and commit list, plus:
+One `general-purpose` agent per axis, each with a fresh context window, all in the foreground.
+Give each both diff commands and the commit list, plus:
 
 **Standards**: the standards files, and this brief: "Read `<this skill's directory>/smells.md`.
 Report per file/hunk: (a) every violation of a documented standard, citing file and rule; (b) any
