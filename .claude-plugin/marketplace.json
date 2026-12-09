@@ -8,6 +8,7 @@
     {
       "name": "agent-skills",
       "source": "./",
+      "version": "1.3.2",
       "description": "A fork of Matt Pocock's engineering skills, plus Robert's own implement/orchestration cluster.",
       "category": "engineering",
       "keywords": [
