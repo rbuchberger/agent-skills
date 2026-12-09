@@ -11,7 +11,7 @@ between items.
 them "planned". Mark the parent "in progress" when any child starts, and "in review" once all
 children are in review.
 
-**Subagents** keep their reports short and put details in the tracker. Ask them if you need more.
+**Subagents** start with a fresh context window. They keep their reports short and put details in the tracker. Ask them if you need more.
 
 ## Final review
 
